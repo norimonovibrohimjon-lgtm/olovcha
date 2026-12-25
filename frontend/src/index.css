@@ -1,0 +1,5 @@
+@import "tailwindcss";
+body{background:#101a3a;color:#fff4e6;font-family:ui-rounded,system-ui,sans-serif;min-height:var(--tg-viewport-stable-height,100vh)}
+.glass{background:#ffffff14;border:1px solid #ffffff22;backdrop-filter:blur(12px);border-radius:20px;padding:14px}
+.btn{background:#ff7a1a;color:#1c0b00;font-weight:700;border-radius:14px;padding:10px 14px}
+.btn:disabled{opacity:.4}
