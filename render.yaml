@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: olovcha-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - {key: BOT_TOKEN, sync: false}
+      - {key: BOT_USERNAME, sync: false}
+      - {key: DATABASE_URL, sync: false}
+      - {key: WEBAPP_URL, sync: false}
+      - {key: WEBHOOK_URL, sync: false}
+      - {key: WEBHOOK_SECRET, generateValue: false, sync: false}
+  - type: web
+    name: olovcha-app
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - {key: VITE_API_URL, sync: false}
