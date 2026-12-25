@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS pairs (
+  id SERIAL PRIMARY KEY,
+  a BIGINT NOT NULL UNIQUE,
+  b BIGINT UNIQUE,
+  name VARCHAR(20) NOT NULL,
+  species VARCHAR(20) NOT NULL,
+  hat VARCHAR(20), bg VARCHAR(20),
+  streak INT NOT NULL DEFAULT 0,
+  freezes INT NOT NULL DEFAULT 0,
+  last_day DATE, a_day DATE, b_day DATE, reminded DATE
+);
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY,
+  coins INT NOT NULL DEFAULT 0 CHECK (coins >= 0),
+  taps INT NOT NULL DEFAULT 0,
+  tap_day DATE, spin_day DATE
+);
+CREATE TABLE IF NOT EXISTS inventory (
+  user_id BIGINT REFERENCES users(id), item VARCHAR(20), PRIMARY KEY (user_id, item)
+);
+CREATE TABLE IF NOT EXISTS notes (
+  id SERIAL PRIMARY KEY, pair_id INT REFERENCES pairs(id) ON DELETE CASCADE,
+  user_id BIGINT REFERENCES users(id), text VARCHAR(500) NOT NULL,
+  created TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS payments (
+  charge_id TEXT PRIMARY KEY, user_id BIGINT NOT NULL, item VARCHAR(20) NOT NULL,
+  created TIMESTAMPTZ NOT NULL DEFAULT now()
+);
